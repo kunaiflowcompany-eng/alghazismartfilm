@@ -15,7 +15,7 @@ export default async function InsideLayout({ children }: { children: React.React
     <CrmProvider value={{ example, boss: isBoss(me), templates, vat: settings.quote.vat_percent, ai: connected.ai(), whatsapp: connected.whatsapp() }}>
       <div className="c-app">
         <SideNav badges={badges} name={me.name} />
-        <div>
+        <div className="c-side">
           <div className="c-top">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <Link href="/admin" aria-label="Today"><img src="/crm/mark.webp" alt="Al Ghazi" width={74} height={30} /></Link>

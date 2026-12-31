@@ -57,7 +57,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           {!lost && <p className="mut">Nobody said no in this time.</p>}
         </section>
       </div>
-      {n.leads > 0 && tables.map((t) => <Compare key={t.g} name={t.name} words={t.words} rows={n.groups.filter((g) => g.g === t.g)} />)}
+      {n.leads > 0 && <div className="cmp">{tables.map((t) => <Compare key={t.g} name={t.name} words={t.words} rows={n.groups.filter((g) => g.g === t.g)} />)}</div>}
     </>
   );
 }
@@ -66,7 +66,7 @@ function Compare({ name, words, rows }: { name: string; words?: Record<string, s
   if (!rows.length) return null;
   const most = Math.max(...rows.map((r) => r.leads));
   return (
-    <section style={{ marginTop: 32 }}>
+    <section style={{ minWidth: 0 }}>
       <div className="sec"><h2>{name}</h2></div>
       <div className="scroll">
         <table className="tbl" style={{ minWidth: 560 }}>

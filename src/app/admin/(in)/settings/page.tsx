@@ -22,34 +22,34 @@ export default async function SettingsPage() {
     <>
       <div className="head"><div><h1>Settings</h1><p>What is connected, and how quotes and reminders work.</p></div></div>
       <div className="set">
-        <section>
-          <h2>Example data</h2>
-          <p>Shows the panel full of made-up leads, for a meeting or to try things out. Your real leads stay hidden and safe. Only this browser changes.</p>
-          <ExampleSwitch on={example} />
-        </section>
-        <section>
-          <h2>Connections</h2>
-          <div style={{ marginTop: 12 }}>
-            {rows.map(([name, text, on]) => <div key={name} className="conn"><div><b>{name}</b><p>{text}</p></div><span className={`pill ${on ? "ok" : "lost"}`}>{on ? "On" : "Not yet"}</span></div>)}
-          </div>
-          {boss && <div style={{ marginTop: 14 }}><IntakeKey has={!!s.intake} url={`${SITE_URL}/api/crm/leads`} /></div>}
-        </section>
-        {boss && (
-          <>
-            <section><h2>Quotes</h2><p>These lines go on every new quote. Leave a box empty and it is left out.</p><QuoteTerms s={s.quote} /></section>
-            <section><h2>Reminders</h2><p>After “No answer”, the lead comes back to your Today page on these days. After the last one it moves to Not going ahead.</p><FollowupForm days={s.followup.days} /></section>
-            <section><h2>People</h2><p>Only people on this list can sign in. First add them here, then make their login in Supabase with the same email.</p><Team members={members} me={me.email} /></section>
-          </>
-        )}
-        <section>
-          <h2>What the AI did</h2>
-          <p>Every answer of the AI is written down here, so you can check it.</p>
-          {logs.length ? (
-            <ul className="hist">{logs.map((l) => <li key={l.id}><span>{whenText(l.created_at)}</span><span><Link className="lnk" href={`/admin/leads/${l.lead_id}`}>{l.name}</Link><br />“{l.input}”<br /><b>{l.output}</b></span><span>${Number(l.cost_usd).toFixed(3)}</span></li>)}</ul>
-          ) : (
-            <p className="mut">Nothing yet.</p>
-          )}
-        </section>
+        <div>
+          <section>
+            <h2>Example data</h2>
+            <p>Shows the panel full of made-up leads, for a meeting or to try things out. Your real leads stay hidden and safe. Only this browser changes.</p>
+            <ExampleSwitch on={example} />
+          </section>
+          <section>
+            <h2>Connections</h2>
+            <div style={{ marginTop: 12 }}>
+              {rows.map(([name, text, on]) => <div key={name} className="conn"><div><b>{name}</b><p>{text}</p></div><span className={`pill ${on ? "ok" : "lost"}`}>{on ? "On" : "Not yet"}</span></div>)}
+            </div>
+            {boss && <div style={{ marginTop: 14 }}><IntakeKey has={!!s.intake} url={`${SITE_URL}/api/crm/leads`} /></div>}
+          </section>
+          {boss && <section><h2>People</h2><p>Only people on this list can sign in. First add them here, then make their login in Supabase with the same email.</p><Team members={members} me={me.email} /></section>}
+        </div>
+        <div>
+          {boss && <section><h2>Quotes</h2><p>These lines go on every new quote. Leave a box empty and it is left out.</p><QuoteTerms s={s.quote} /></section>}
+          {boss && <section><h2>Reminders</h2><p>After “No answer”, the lead comes back to your Today page on these days. After the last one it moves to Not going ahead.</p><FollowupForm days={s.followup.days} /></section>}
+          <section>
+            <h2>What the AI did</h2>
+            <p>Every answer of the AI is written down here, so you can check it.</p>
+            {logs.length ? (
+              <ul className="hist">{logs.map((l) => <li key={l.id}><span>{whenText(l.created_at)}</span><span><Link className="lnk" href={`/admin/leads/${l.lead_id}`}>{l.name}</Link><br />“{l.input}”<br /><b>{l.output}</b></span><span>${Number(l.cost_usd).toFixed(3)}</span></li>)}</ul>
+            ) : (
+              <p className="mut">Nothing yet.</p>
+            )}
+          </section>
+        </div>
       </div>
     </>
   );

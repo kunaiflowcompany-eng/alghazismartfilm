@@ -13,13 +13,13 @@ export default async function QuestionsPage() {
   return (
     <>
       <div className="head"><div><h1>AI questions</h1><p>{open.length ? "The AI did not know these. Answer once, and it remembers." : "When the AI does not know something, it asks you here. It never guesses."}</p></div></div>
-      {open.map((q) => (
-        <section key={q.id} className="glow" style={{ maxWidth: 820, marginBottom: 14 }}>
+      <div className="cols">{open.map((q) => (
+        <section key={q.id} className="glow">
           <p className="mut">{q.lead_id ? <Link className="lnk" href={`/admin/leads/${q.lead_id}`}>{q.name}</Link> : "A customer"} asked {sinceText(q.asked_at)} ago</p>
           <h2 style={{ margin: "4px 0 12px" }}>{q.question}</h2>
           <Answer id={q.id} />
         </section>
-      ))}
+      ))}</div>
       {!open.length && <div className="empty">{connected.ai() || example ? <><b>No open questions</b>The AI has every answer it needs right now.</> : <><b>The AI is not connected yet</b>Below is what it will know from the first day. You can already add to it.</>}</div>}
       {done.length > 0 && (
         <section style={{ marginTop: 30 }}>
