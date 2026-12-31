@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useLocale } from "@/components/i18n/LanguageProvider";
+import { QuoteButton } from "@/components/lead/QuoteButton";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -38,6 +39,7 @@ export function AboutContent() {
   const d = getDictionary(locale);
   const story = d.about.story;
   const strengths = d.about.strengths;
+  const team = d.about.team;
   const social = contact.social.filter((s) => s.href);
 
   return (
@@ -71,10 +73,10 @@ export function AboutContent() {
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button href="/products">{story.ctaProducts}</Button>
-                <Button href="/contact" variant="outline" withArrow={false}>
+                <Button href="/services">{story.ctaProducts}</Button>
+                <QuoteButton variant="outline" withArrow={false}>
                   {story.ctaContact}
-                </Button>
+                </QuoteButton>
               </div>
 
               {/* Social — same glyphs and button treatment as the Contact page */}
@@ -112,6 +114,31 @@ export function AboutContent() {
         </Container>
       </section>
 
+      {/* Team on site */}
+      <section className="section-y-sm bg-near-black">
+        <Container size="wide">
+          <div className="reveal flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading eyebrow={team.eyebrow} accent={team.headingAccent} tone="light">
+              {team.headingBefore}
+            </SectionHeading>
+            <p className="max-w-[40ch] text-warm-white/70">{team.body}</p>
+          </div>
+          <ul className="swipe-row mt-8 grid gap-4 md:grid-cols-3 lg:mt-12 lg:gap-5">
+            {["office-partition", "sharjah-door", "workshop-back"].map((name, i) => (
+              <li key={name} className="relative aspect-[4/5] overflow-hidden rounded-md bg-charcoal">
+                <Image
+                  src={`/media/team/${name}.webp`}
+                  alt={team.alts[i]}
+                  fill
+                  sizes="(max-width: 767px) 82vw, 33vw"
+                  className={i === 0 ? "object-cover object-[50%_35%]" : i === 1 ? "object-cover object-[50%_18%]" : "object-cover object-[50%_60%]"}
+                />
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
       {/* Strengths */}
       <section className="section-y bg-white">
         <Container size="wide">
@@ -122,7 +149,7 @@ export function AboutContent() {
             <p className="max-w-[38ch] text-ink-muted">{strengths.intro}</p>
           </div>
 
-          <ul className="mt-12 grid gap-px border-t border-line bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+          <ul className="swipe-row swipe-cells mt-10 grid gap-px border-t border-line bg-line sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
             {strengths.items.map((s, i) => (
               <li
                 key={s.title}

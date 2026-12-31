@@ -1,9 +1,10 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/LanguageProvider";
+import { QuoteButton } from "@/components/lead/QuoteButton";
+import { usePageWhatsApp } from "@/components/lead/useWhatsApp";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { whatsappHref } from "@/content/site";
 import { getDictionary } from "@/i18n";
 
 type Variant = "home" | "products" | "applications" | "about";
@@ -17,13 +18,14 @@ type Variant = "home" | "products" | "applications" | "about";
  */
 export function FinalCta({ variant = "home" }: { variant?: Variant }) {
   const locale = useLocale();
+  const whatsapp = usePageWhatsApp();
   const d = getDictionary(locale);
   const copy = d.finalCta[variant];
 
   return (
     <section className="border-y border-line bg-white">
       <Container size="wide">
-        <div className="reveal flex flex-col gap-8 py-16 lg:flex-row lg:items-center lg:justify-between lg:py-20">
+        <div className="reveal flex flex-col gap-7 py-12 lg:flex-row lg:items-center lg:justify-between lg:py-20">
           <div className="flex flex-col gap-3">
             <h2 className="display-lg max-w-[20ch] text-ink-strong">
               {copy.before}
@@ -34,10 +36,8 @@ export function FinalCta({ variant = "home" }: { variant?: Variant }) {
           </div>
 
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <Button href={"/contact"} size="lg">
-              {d.common.getQuote}
-            </Button>
-            <Button href={whatsappHref} external variant="whatsapp" size="lg">
+            <QuoteButton size="lg">{d.common.getQuote}</QuoteButton>
+            <Button href={whatsapp} external variant="whatsapp" size="lg">
               {d.common.chatWhatsApp}
             </Button>
           </div>

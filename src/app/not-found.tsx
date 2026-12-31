@@ -22,7 +22,7 @@ export default function NotFound() {
           <p className="lead max-w-[46ch] text-warm-white/65">{t.body}</p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button href="/">{t.home}</Button>
-            <Button href="/products" variant="outline-dark">
+            <Button href="/services" variant="outline-dark">
               {t.products}
             </Button>
           </div>

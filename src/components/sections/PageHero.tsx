@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { getDictionary } from "@/i18n";
 
-type PageKey = "about" | "products" | "applications" | "contact" | "privacy";
+type PageKey = "about" | "services" | "applications" | "contact" | "privacy";
 
 /**
  * Compact full-width banner (~400–480px on desktop) used by every page except
@@ -18,7 +18,7 @@ export function PageHero({ page, image }: { page: PageKey; image: string }) {
   const t = getDictionary(locale).pageHero[page];
 
   return (
-    <section className="relative isolate flex min-h-[400px] items-center overflow-hidden bg-near-black pb-10 pt-28 sm:min-h-[430px] lg:min-h-[470px] lg:pb-12 lg:pt-32">
+    <section className="relative isolate flex min-h-[300px] items-end overflow-hidden bg-near-black pb-8 pt-24 sm:items-center sm:pb-10 sm:pt-28 sm:min-h-[430px] lg:min-h-[470px] lg:pb-12 lg:pt-32">
       <Image
         src={image}
         alt={t.alt}

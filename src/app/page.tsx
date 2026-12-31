@@ -1,9 +1,12 @@
 import { Hero } from "@/components/sections/Hero";
 import { WhoWeAre } from "@/components/sections/WhoWeAre";
 import { PrivacyExperience } from "@/components/sections/PrivacyExperience";
-import { ProductsSection } from "@/components/sections/ProductsSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { PriceSection } from "@/components/sections/PriceSection";
 import { ClientsSection } from "@/components/sections/ClientsSection";
-import { ApplicationsSection } from "@/components/sections/ApplicationsSection";
+import { CarTintSection } from "@/components/sections/CarTintSection";
+import { HomeAutomationSection } from "@/components/sections/HomeAutomationSection";
+import { SpacesRow } from "@/components/sections/SpacesRow";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -13,7 +16,7 @@ import { contact } from "@/content/site";
 export const metadata = buildMetadata({
   title: "Al Ghazi Smart Film — Smart Glass & Smart Film in Dubai, UAE",
   description:
-    "Al Ghazi Smart Film supplies and installs switchable smart glass and PDLC smart film across the UAE. Instant privacy at the touch of a switch for homes, offices and commercial spaces.",
+    "Smart glass and smart film that turn private at the touch of a switch, nano ceramic car tint at your home, and home automation. Supplied and installed across the UAE by Al Ghazi.",
   path: "/",
 });
 
@@ -28,9 +31,12 @@ export default function HomePage() {
       <Hero />
       <WhoWeAre />
       <PrivacyExperience />
-      <ProductsSection />
+      <ServicesSection />
+      <PriceSection />
+      <CarTintSection />
+      <HomeAutomationSection />
       <ClientsSection />
-      <ApplicationsSection />
+      <SpacesRow />
       <ProcessSection />
       <ProjectsSection />
       <FinalCta />

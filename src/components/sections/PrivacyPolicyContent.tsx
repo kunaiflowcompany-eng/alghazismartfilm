@@ -9,12 +9,15 @@ import { contact, site } from "@/content/site";
  * follows the active language like every other page; this body stays English.
  *
  * Everything stated here is true of the live site as built:
- *   - the only form is QuoteForm (five fields + locale) -> Supabase `enquiries`
+ *   - three forms: QuoteForm -> Supabase `enquiries`; the quote and order cards
+ *     -> Supabase `leads`. New quote and order cards are also emailed to us.
+ *   - name, phone and location are kept in the browser (localStorage) to refill
+ *     the cards
  *   - there is no analytics, no advertising pixel and no tracking cookie
  * If any of that changes, this file has to change with it.
  */
 
-const LAST_UPDATED = "10 November 2026";
+const LAST_UPDATED = "30 December 2026";
 const LEGAL_NAME = "AL GHAZI ALUMINIUM & GLASS AND BUILDING MATERIAL LLC";
 const RETENTION = "24 months";
 
@@ -58,9 +61,9 @@ export function PrivacyPolicyContent() {
         <div className="mt-10 flex flex-col gap-10">
           <Section title="Who we are">
             <p>
-              {LEGAL_NAME}, trading as {site.name}, supplies and installs switchable smart
-              glass, PDLC smart film, frosted sticker film and interior surface protection film
-              in the United Arab Emirates.
+              {LEGAL_NAME}, trading as {site.name}, supplies and installs smart glass,
+              smart film, frosted stickers, interior surface protection film, car tint and home
+              automation in the United Arab Emirates.
             </p>
             <p>
               Our office is at {contact.address.line1}, {contact.address.line2},{" "}
@@ -74,7 +77,7 @@ export function PrivacyPolicyContent() {
           </Section>
 
           <Section title="What we collect">
-            <p>We only collect information you give us yourself. That happens in three ways.</p>
+            <p>We only collect information you give us yourself. That happens in four ways.</p>
             <p className="font-medium text-ink">1. The quotation form on this website</p>
             <List
               items={[
@@ -86,13 +89,27 @@ export function PrivacyPolicyContent() {
                 "The language you were viewing the site in",
               ]}
             />
-            <p className="font-medium text-ink">2. WhatsApp, phone or email</p>
+            <p className="font-medium text-ink">2. The quote, site visit, order and booking cards</p>
+            <List
+              items={[
+                "Your name and WhatsApp or phone number",
+                "The emirate where the work is",
+                "The product you want and, for an order, the colour, size, installation choice and estimated price",
+                "For car tinting, the car type and the shade. That form does not ask for your name",
+                "The page and language you sent it from",
+              ]}
+            />
+            <p>
+              Your browser remembers your name, number and emirate on your own device, so you do
+              not have to type them again. Clearing your browser data removes them.
+            </p>
+            <p className="font-medium text-ink">3. WhatsApp, phone or email</p>
             <p>
               If you contact us on WhatsApp, by phone or by email, we hold the contact details
               you reach us from and whatever you choose to tell us about your enquiry.
             </p>
             <p className="font-medium text-ink">
-              3. Lead forms on Facebook and Instagram
+              4. Lead forms on Facebook and Instagram
             </p>
             <p>
               We advertise on Facebook and Instagram. If you fill in a form inside one of those
@@ -143,11 +160,15 @@ export function PrivacyPolicyContent() {
             <List
               items={[
                 <>
-                  <span className="text-ink">Supabase</span> — stores enquiries submitted through
-                  the website form.
+                  <span className="text-ink">Supabase</span> — stores the enquiries, quote
+                  requests and orders sent through this website.
                 </>,
                 <>
                   <span className="text-ink">Hostinger</span> — hosts this website.
+                </>,
+                <>
+                  <span className="text-ink">Google and Make</span> — deliver the emails about
+                  your enquiry and keep our enquiry list.
                 </>,
                 <>
                   <span className="text-ink">Meta (Facebook, Instagram, WhatsApp)</span> — where

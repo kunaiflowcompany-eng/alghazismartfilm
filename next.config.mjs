@@ -8,7 +8,16 @@
  */
 
 /** Public routes, used to build the legacy /en and /ar redirects below. */
-const PAGES = ["/about", "/products", "/applications", "/contact", "/privacy-policy"];
+const PAGES = [
+  "/about",
+  "/services",
+  "/smart-film",
+  "/car-tint",
+  "/home-automation",
+  "/applications",
+  "/contact",
+  "/privacy-policy",
+];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -20,6 +29,16 @@ const nextConfig = {
   },
   devIndicators: false,
 
+  // The pictures of the turning car never change under the same name.
+  async headers() {
+    return [
+      {
+        source: "/media/car/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
+      },
+    ];
+  },
+
   /*
    * URLs are locale-free: language is client state, not a route segment. The
    * old /en and /ar prefixes 308-redirect to their clean equivalent so any
@@ -30,10 +49,12 @@ const nextConfig = {
    */
   async redirects() {
     const locales = ["en", "ar"];
-    const list = [];
+    // The Products page became Our Services. Browsers carry #anchors over.
+    const list = [{ source: "/products", destination: "/services", permanent: true }];
 
     for (const locale of locales) {
       list.push({ source: `/${locale}`, destination: "/", permanent: true });
+      list.push({ source: `/${locale}/products`, destination: "/services", permanent: true });
       for (const page of PAGES) {
         list.push({ source: `/${locale}${page}`, destination: page, permanent: true });
       }

@@ -14,7 +14,10 @@ export const SITE_URL = site.url; // https://alghazismartfilm.com
 export const routes = [
   { path: "/", priority: 1.0, changeFrequency: "monthly" as const },
   { path: "/about", priority: 0.8, changeFrequency: "yearly" as const },
-  { path: "/products", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/services", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/smart-film", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/car-tint", priority: 0.9, changeFrequency: "monthly" as const },
+  { path: "/home-automation", priority: 0.9, changeFrequency: "monthly" as const },
   { path: "/applications", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/contact", priority: 0.7, changeFrequency: "yearly" as const },
   { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" as const },
@@ -93,6 +96,8 @@ export function organisationSchema(contact: {
       "Coloured Smart Film",
       "Frosted Sticker Film",
       "Surface Protection Film (Interior PPF)",
+      "Nano Ceramic Car Tinting",
+      "Home Automation",
     ].map((name) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name, areaServed: "United Arab Emirates" },

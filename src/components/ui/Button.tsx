@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-type Variant = "primary" | "outline" | "outline-dark" | "ghost" | "whatsapp";
+type Variant = "primary" | "outline" | "outline-dark" | "ghost" | "whatsapp" | "garage";
 type Size = "md" | "lg";
 
 /*
@@ -13,9 +13,12 @@ type Size = "md" | "lg";
  */
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2.5 rounded-xs font-sans text-[0.72rem] font-semibold uppercase tracking-[0.16em] " +
+  "group relative inline-flex items-center justify-center gap-2.5 rounded-xs font-sans font-semibold " +
   "transition-[background-color,color,border-color,transform] duration-300 ease-[var(--ease-brand)] " +
   "focus-visible:outline-2 focus-visible:outline-offset-3 disabled:pointer-events-none disabled:opacity-55";
+
+const caps = "text-[0.72rem] uppercase tracking-[0.16em]";
+const plainType = "text-[0.95rem] whitespace-nowrap";
 
 const variants: Record<Variant, string> = {
   primary: "bg-orange text-white hover:bg-orange-hover",
@@ -27,6 +30,8 @@ const variants: Record<Variant, string> = {
   ghost: "text-ink hover:text-orange",
   // Official WhatsApp green, used wherever the WhatsApp action appears
   whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-hover",
+  // Car Tint page: dark letters on orange
+  garage: "bg-orange text-near-black hover:bg-warm-white",
 };
 
 const sizes: Record<Size, string> = {
@@ -39,7 +44,7 @@ function Arrow() {
     <svg
       viewBox="0 0 16 16"
       aria-hidden="true"
-      className="h-3 w-3 shrink-0 transition-transform duration-300 ease-[var(--ease-brand)] group-hover:translate-x-1"
+      className="h-3 w-3 shrink-0 transition-transform duration-300 ease-[var(--ease-brand)] group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
     >
       <path
         d="M1 8h13M9 3l5 5-5 5"
@@ -58,6 +63,8 @@ type CommonProps = {
   size?: Size;
   className?: string;
   withArrow?: boolean;
+  /** Normal letters instead of small capitals: the two service pages */
+  plain?: boolean;
 };
 
 export function Button({
@@ -68,13 +75,17 @@ export function Button({
   size = "md",
   className,
   withArrow = true,
+  plain = false,
+  whatsappIcon = false,
   ...rest
 }: CommonProps & {
   href: string;
   external?: boolean;
+  /** The WhatsApp mark on a button that is not green */
+  whatsappIcon?: boolean;
 } & React.AnchorHTMLAttributes<HTMLAnchorElement>) {
-  const classes = cn(base, variants[variant], sizes[size], className);
-  const isWhatsApp = variant === "whatsapp";
+  const classes = cn(base, plain ? plainType : caps, variants[variant], sizes[size], className);
+  const isWhatsApp = variant === "whatsapp" || whatsappIcon;
   const content = (
     <>
       {isWhatsApp && <WhatsAppIcon className="h-[1.15em] w-[1.15em] shrink-0" />}
@@ -103,10 +114,11 @@ export function ButtonSubmit({
   size = "md",
   className,
   withArrow = true,
+  plain = false,
   ...rest
 }: CommonProps & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button className={cn(base, variants[variant], sizes[size], className)} {...rest}>
+    <button className={cn(base, plain ? plainType : caps, variants[variant], sizes[size], className)} {...rest}>
       {children}
       {withArrow && <Arrow />}
     </button>

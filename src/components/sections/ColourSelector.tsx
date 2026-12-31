@@ -33,12 +33,12 @@ export function ColourSelector({ variants }: { variants: Variant[] }) {
           />
         ))}
 
-        <span className="absolute bottom-4 left-4 rounded-xs bg-near-black/80 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-warm-white backdrop-blur-sm sm:bottom-6 sm:left-6">
+        <span className="absolute bottom-4 left-4 rounded-xs bg-near-black/80 px-3 py-2 text-[0.88rem] font-semibold text-warm-white backdrop-blur-sm sm:bottom-6 sm:left-6">
           {variants[active].name}
         </span>
       </div>
 
-      <div role="group" aria-label={t.chooseTint} className="flex flex-wrap gap-2.5">
+      <div role="group" aria-label={t.chooseTint} className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {variants.map((v, i) => (
           <button
             key={v.name}
@@ -46,17 +46,17 @@ export function ColourSelector({ variants }: { variants: Variant[] }) {
             onClick={() => setActive(i)}
             aria-pressed={i === active}
             className={cn(
-              "group inline-flex items-center gap-3 rounded-xs border px-4 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300",
+              "flex min-h-11 items-center gap-3 rounded-xs border px-3.5 text-[0.92rem] font-semibold text-warm-white transition-colors duration-300",
               i === active
-                ? "border-charcoal bg-charcoal text-warm-white"
-                : "border-line text-ink-muted hover:border-line-strong hover:text-ink",
+                ? "border-orange bg-charcoal"
+                : "border-line-dark-strong hover:border-warm-white/60",
             )}
           >
             <span
               aria-hidden="true"
               className={cn(
                 "h-4 w-4 rounded-full ring-1 transition-all duration-300",
-                i === active ? "ring-warm-white/60" : "ring-line-strong",
+                i === active ? "ring-warm-white" : "ring-warm-white/40",
               )}
               style={{ backgroundColor: v.hex }}
             />

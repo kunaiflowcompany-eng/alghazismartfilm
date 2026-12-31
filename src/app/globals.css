@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Small phones: used to keep the calculator on one screen */
+@custom-variant short (@media (max-height: 43.75rem) and (width < 64rem));
+
 /* ==========================================================================
    AL GHAZI SMART FILM — Design System
    Locked palette. Orange is an ACCENT, never a body colour.
@@ -102,6 +105,16 @@
 }
 
 @layer base {
+  :root {
+    /* Height of the phone tab bar; 0 where there is none */
+    --bar: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+  @media (width >= 64rem) {
+    :root {
+      --bar: 0px;
+    }
+  }
+
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -227,13 +240,13 @@
    ========================================================================== */
 
 @utility section-y {
-  padding-top: clamp(4.5rem, 8.5vw, 8.5rem);
-  padding-bottom: clamp(4.5rem, 8.5vw, 8.5rem);
+  padding-top: clamp(3rem, 8.5vw, 8.5rem);
+  padding-bottom: clamp(3rem, 8.5vw, 8.5rem);
 }
 
 @utility section-y-sm {
-  padding-top: clamp(3.25rem, 5.5vw, 5.5rem);
-  padding-bottom: clamp(3.25rem, 5.5vw, 5.5rem);
+  padding-top: clamp(2.75rem, 5.5vw, 5.5rem);
+  padding-bottom: clamp(2.75rem, 5.5vw, 5.5rem);
 }
 
 /* ==========================================================================
@@ -498,6 +511,270 @@
     .privacy-finger-press,
     .privacy-btn-flash {
       animation: none;
+    }
+  }
+
+  /*
+   * Phones: a grid becomes a row to swipe, with the next card peeking in, so
+   * the page stays short. From 768px the grid classes on the element apply.
+   */
+  @media (width < 48rem) {
+    .swipe-row {
+      display: flex !important;
+      gap: 0.875rem;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
+    }
+    .swipe-row::-webkit-scrollbar {
+      display: none;
+    }
+    .swipe-row > * {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+    .swipe-row-narrow > * {
+      flex-basis: 66%;
+    }
+    /* Ruled cells have no card of their own, so they get one here */
+    .swipe-cells {
+      border: 0;
+      background: none;
+    }
+    .swipe-cells > * {
+      flex-basis: 70%;
+      padding: 1.25rem;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-md);
+    }
+  }
+
+  /* Size slider in the calculator */
+  .slider {
+    height: 1.75rem;
+    appearance: none;
+    background: linear-gradient(var(--color-line-strong), var(--color-line-strong)) center / 100% 3px no-repeat;
+    cursor: pointer;
+  }
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--color-orange);
+    box-shadow: 0 1px 5px rgba(17, 19, 21, 0.35);
+  }
+  .slider::-moz-range-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--color-orange);
+    box-shadow: 0 1px 5px rgba(17, 19, 21, 0.35);
+  }
+
+  /* Cards that open on top of the page */
+  .popup {
+    width: min(100vw - 1.25rem, 33rem);
+    max-width: none;
+    max-height: calc(100dvh - 1.25rem);
+    margin: auto;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: #fff;
+    color: var(--color-ink);
+    animation: popup-in 260ms var(--ease-brand);
+  }
+  .popup-sheet {
+    width: 100%;
+    max-width: 36rem;
+    margin-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    animation-name: sheet-in;
+  }
+  .popup::backdrop {
+    background: rgba(17, 19, 21, 0.55);
+    backdrop-filter: blur(6px);
+  }
+  html:has(dialog[open]) {
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog[open]) body {
+    overflow: hidden;
+  }
+  @keyframes popup-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  .popup-dark {
+    background: var(--color-charcoal);
+    color: var(--color-warm-white);
+  }
+
+  /* Car Tint page headings. Arabic letters have no italic, so there they stay upright. */
+  .garage {
+    font-family: var(--font-barlow-italic), var(--font-display);
+    font-style: italic;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  [lang="ar"] .garage {
+    font-family: var(--font-display);
+    font-style: normal;
+  }
+
+  /* Two photos of one place that change into each other, see components/media/Swap */
+  .swap-top {
+    opacity: 0;
+    animation: swap 7s ease-in-out infinite;
+  }
+  @keyframes swap {
+    0%,
+    40% {
+      opacity: 0;
+    }
+    50%,
+    90% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Light that runs over a protected surface */
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: -20% auto -20% 0;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    transform: translateX(-160%) skewX(-14deg);
+    animation: sheen 5.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes sheen {
+    0%,
+    35% {
+      transform: translateX(-160%) skewX(-14deg);
+    }
+    75%,
+    100% {
+      transform: translateX(380%) skewX(-14deg);
+    }
+  }
+
+  /* Hero dots on Home: the active one fills up until the next slide */
+  .hero-dot {
+    animation: hero-dot var(--slide, 7s) linear forwards;
+    transform-origin: left;
+  }
+  [dir="rtl"] .hero-dot {
+    transform-origin: right;
+  }
+  @keyframes hero-dot {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /*
+   * The open house (Home Automation). Everything inside .house-stage is placed
+   * in percent or cqw of the stage, so house, labels and lines scale as one.
+   * On phones the stage is wider than the screen. It is placed so that all five
+   * labels are inside it, from 350px on.
+   */
+  .house-view {
+    --hw: max(43rem, 118vw);
+    container-type: size;
+    position: relative;
+    overflow: hidden;
+  }
+  .house-stage {
+    container-type: inline-size;
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: var(--hw);
+    aspect-ratio: 2;
+    transform: translate3d(
+      calc(50cqw - var(--hw) * 0.483),
+      clamp(100cqh - var(--hw) / 2, 50cqh - var(--hw) * 0.287, 0px),
+      0
+    );
+  }
+  @media (width >= 64rem) {
+    .house-view {
+      container-type: normal;
+      overflow: visible;
+    }
+    .house-stage {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      transform: none;
+    }
+    .house-hero {
+      /* Stage width. Its height is half of this, so the hero fits the window */
+      --sw: min(100vw, 94rem, 200svh - 10.5rem);
+    }
+  }
+  @media (min-width: 94rem), (min-width: 64rem) and (min-aspect-ratio: 9/5) {
+    .house-hero .house-photo {
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+  }
+  .house-pulse {
+    animation: house-pulse 1.8s ease-out infinite;
+  }
+  @keyframes house-pulse {
+    from {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+  .house-line {
+    stroke-dasharray: 1;
+    animation: house-line 900ms ease-out;
+  }
+  @keyframes house-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .house-air {
+    stroke-dasharray: 9 7;
+    animation: house-air 1.1s linear infinite;
+  }
+  @keyframes house-air {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheen::after,
+    .house-pulse {
+      display: none;
     }
   }
 

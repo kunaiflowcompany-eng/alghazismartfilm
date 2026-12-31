@@ -15,12 +15,13 @@ import { getDictionary } from "@/i18n";
  * fully clear (charcoal) and 0 is fully private (orange). Drag the divider or
  * hit the On/Off control; both write to the same value.
  *
- * Privacy starts ON, so the frame opens fully private.
+ * Power ON makes the glass clear and OFF makes it private, as on the real
+ * remote. The frame opens switched on, so one press shows the privacy.
  */
 export function PrivacyExperience() {
   const locale = useLocale();
   const t = getDictionary(locale).privacy;
-  const [reveal, setReveal] = useState(0);
+  const [reveal, setReveal] = useState(100);
   const [dragging, setDragging] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const labelId = useId();
@@ -50,9 +51,9 @@ export function PrivacyExperience() {
     }
   };
 
-  /* Privacy is "on" whenever the frame is showing more private than clear, so
+  /* The film is "on" whenever the frame shows more clear than private, so
      dragging the divider keeps the control in step with the image. */
-  const isOn = reveal <= 50;
+  const isOn = reveal > 50;
 
   /* The thumb travels to the button for the current state and stays there — the
      press is a one-shot on arrival, never a return to a resting pose. Skipped on
@@ -70,23 +71,21 @@ export function PrivacyExperience() {
   }, [isOn]);
 
   return (
-    // Not `section-y`: the top is tightened a little and the bottom a lot,
-    // because the remote's faded forearm now occupies the lower whitespace.
-    <section className="bg-warm-white pt-[clamp(3.5rem,6.5vw,6.5rem)] pb-[clamp(1.5rem,2.5vw,2.75rem)]">
+    <section className="overflow-x-clip bg-white pt-[clamp(2.75rem,5vw,5rem)] pb-[clamp(1.75rem,4vw,4rem)]">
       <Container size="wide">
-        <div className="reveal flex flex-col items-center gap-5 text-center">
-          <SectionHeading eyebrow={t.eyebrow} align="center" size="lg" accent={t.headingAccent}>
+        <div className="reveal flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <SectionHeading eyebrow={t.eyebrow} size="lg" accent={t.headingAccent}>
             {t.headingBefore}
           </SectionHeading>
-          <p className="lead max-w-[52ch] text-ink-muted">{t.lead}</p>
+          <p className="lead text-ink-muted">{t.lead}</p>
         </div>
 
-        {/* Comparison frame */}
-        <div className="reveal mt-12 lg:mt-16" data-reveal-delay="80">
+        {/* Villa and remote side by side; on phones the control row is below the villa */}
+        <div className="reveal mt-5 grid gap-4 lg:mt-9 lg:grid-cols-[minmax(0,1fr)_17.5rem] lg:gap-8" data-reveal-delay="80">
           <div
             ref={frameRef}
             className={cn(
-              "relative aspect-[16/10] w-full touch-none select-none overflow-hidden rounded-sm bg-charcoal sm:aspect-[16/9] lg:aspect-[21/9]",
+              "relative aspect-[16/10] w-full touch-pan-y select-none overflow-hidden rounded-sm bg-charcoal sm:aspect-[16/9] lg:aspect-auto lg:h-[clamp(24rem,56svh,34rem)] lg:rounded-md",
               dragging ? "cursor-grabbing" : "cursor-grab",
             )}
             onPointerDown={(e) => {
@@ -167,7 +166,8 @@ export function PrivacyExperience() {
           </div>
 
           {/* Single On/Off control — one button, two states */}
-          <div className="mt-8 flex flex-col items-center gap-4">
+          <div className="grid justify-items-center gap-3 overflow-hidden rounded-md bg-warm-white pt-4 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-5 lg:pt-7">
+            <div className="flex items-center gap-5 px-4 lg:flex-col lg:gap-3 lg:px-0 lg:text-center">
             <p id={labelId} className="sr-only">
               {t.groupLabel}
             </p>
@@ -186,7 +186,7 @@ export function PrivacyExperience() {
                 role="switch"
                 aria-checked={isOn}
                 aria-labelledby={labelId}
-                onClick={() => setReveal(isOn ? 100 : 0)}
+                onClick={() => setReveal(isOn ? 0 : 100)}
                 className={cn(
                   "privacy-toggle relative block h-[52px] w-[152px] rounded-full transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4",
                   isOn
@@ -210,81 +210,59 @@ export function PrivacyExperience() {
               </button>
             </span>
 
-            <p className="text-[0.8rem] text-ink-soft">
+            <p className="max-w-[24ch] text-[0.88rem] leading-snug text-ink-muted">
               {t.noteBefore}<span className="font-semibold text-ink">{t.noteStrong}</span>{t.noteAfter}
             </p>
+            </div>
 
             {/*
-              Remote demo. Decorative only — the switch above is the single
+              Remote demo. Decorative only: the switch above is the single
               control, so this is aria-hidden and takes no pointer events.
 
-              Geometry is measured, not eyeballed. In the remote artwork the
-              four rules sit at 20.1 / 30.6 / 41.3 / 51.5% of the body height,
-              so the ON cell is 20.1–30.6% and the OFF cell 41.3–51.5%. The
-              fingertip sits at 95.4% across / 0% down its own frame. Hand size
-              (2.02x the remote width) and the fingertip targets come from the
-              supplied reference composites, matched by finger-width profile.
+              The remote stands in the middle of the box and is fully in view:
+              its width follows the height of the figure (the artwork is 300 x
+              824). In the artwork the ON cell is 20.1-30.6% of the height and
+              the OFF cell 41.3-51.5%. The fingertip is the top right corner of
+              the hand picture (95.4% / 0%), so the hand hangs on that point and
+              turns around it. The arm runs out of the box, at the left edge on
+              computers and at the bottom on phones: that also hides the soft
+              cut edge of the picture.
 
-              Everything is expressed against the stage width so the whole
-              composition — finger entering from the lower left, remote to the
-              right — scales as one unit. Physical `left`/`ml` rather than
-              logical, because the artwork itself does not mirror in Arabic.
+              Physical left/right on purpose: the artwork does not mirror in Arabic.
             */}
             <figure
               aria-hidden="true"
-              className={cn(
-                // The remote sits at 81.28% across the stage, so the stage is
-                // pulled left by 31.28% of its own width to park the remote
-                // dead under the switch. The finger simply follows it left.
-                "pointer-events-none mx-auto -translate-x-[31.28%]",
-                // Fixed px, not %: percentage padding resolves against the
-                // parent container's width, not the stage's, which blew the
-                // reserved space out to 421px and left a huge hole below.
-                "mt-10 w-[250px] pb-[84px] sm:w-[320px] sm:pb-[108px] lg:mt-12 lg:w-[380px] lg:pb-[128px]",
-              )}
+              dir="ltr"
+              className="pointer-events-none relative h-[13.5rem] w-full overflow-hidden [container-type:size] lg:h-full lg:min-h-0"
             >
-              <div className="relative">
-                {/* Remote — in flow, so it sets the stage height */}
-                <div className="relative ml-[62.56%] w-[37.44%]">
+              <div className="absolute top-[4cqh] left-1/2 w-[33cqh] max-w-[8.5rem] -translate-x-1/2">
+                <Image
+                  src="/media/img/remote.png"
+                  alt=""
+                  width={300}
+                  height={824}
+                  sizes="140px"
+                  className="block h-auto w-full drop-shadow-[0_10px_18px_rgba(17,19,21,0.28)]"
+                />
+                <span
+                  className={cn("privacy-btn-glow privacy-btn-glow--on absolute", isOn ? "opacity-100" : "opacity-0", isOn && pressing && "privacy-btn-flash")}
+                  style={{ left: "12.65%", width: "75.05%", top: "20.1%", height: "10.5%" }}
+                />
+                <span
+                  className={cn("privacy-btn-glow privacy-btn-glow--off absolute", isOn ? "opacity-0" : "opacity-100", !isOn && pressing && "privacy-btn-flash")}
+                  style={{ left: "12.65%", width: "75.05%", top: "41.3%", height: "10.2%" }}
+                />
+                {/* max-w-none: the global img reset would clamp the hand */}
+                <div className="absolute left-[-190%] w-[230%] origin-[95.4%_0%] -rotate-8 transition-[top] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:left-[-152%] lg:w-[190%] lg:rotate-0" style={{ top: isOn ? "23%" : "44%" }}>
                   <Image
-                    src="/media/img/remote.png"
+                    src="/media/img/remote-finger.png"
                     alt=""
-                    width={300}
-                    height={824}
-                    sizes="142px"
-                    className="block h-auto w-full"
-                  />
-                  <span
-                    className={cn(
-                      "privacy-btn-glow privacy-btn-glow--on absolute",
-                      isOn ? "opacity-100" : "opacity-0",
-                      isOn && pressing && "privacy-btn-flash",
-                    )}
-                    style={{ left: "12.65%", width: "75.05%", top: "20.1%", height: "10.5%" }}
-                  />
-                  <span
-                    className={cn(
-                      "privacy-btn-glow privacy-btn-glow--off absolute",
-                      isOn ? "opacity-0" : "opacity-100",
-                      !isOn && pressing && "privacy-btn-flash",
-                    )}
-                    style={{ left: "12.65%", width: "75.05%", top: "41.3%", height: "10.2%" }}
+                    width={580}
+                    height={710}
+                    sizes="280px"
+                    className={cn("privacy-finger block h-auto w-full max-w-none", pressing && "privacy-finger-press")}
                   />
                 </div>
-
-                {/* Finger — max-w-none, the global img reset would clamp it */}
-                <Image
-                  src="/media/img/remote-finger.png"
-                  alt=""
-                  width={580}
-                  height={710}
-                  sizes="287px"
-                  className={cn(
-                    "privacy-finger absolute w-[75.59%] max-w-none transition-[top] duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    pressing && "privacy-finger-press",
-                  )}
-                  style={{ left: "0%", top: isOn ? "20.5%" : "42.3%" }}
-                />
               </div>
             </figure>
           </div>

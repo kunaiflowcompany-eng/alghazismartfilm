@@ -1,79 +1,97 @@
 "use client";
 
-import { useLocale } from "@/components/i18n/LanguageProvider";
 import Image from "next/image";
+import { useState } from "react";
+import { useLocale } from "@/components/i18n/LanguageProvider";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
 import { getProjects } from "@/content/localized";
+import { instagramHref } from "@/content/site";
 import { getDictionary } from "@/i18n";
 
+/* Called while the tap is still being handled: iPhones only allow sound then */
+function startPlaying(video: HTMLVideoElement | null) {
+  video?.play().catch(() => {});
+}
+
 /**
- * Shared Projects section — rendered identically on Home and About Us.
- * There is deliberately no standalone /projects page.
+ * Our own project reels, the same on Home and About Us. A reel is only loaded
+ * once it is pressed; pressing another one stops the first.
  */
 export function ProjectsSection({ variant = "home" }: { variant?: "home" | "about" }) {
   const locale = useLocale();
   const d = getDictionary(locale);
   const t = d.projects;
   const projects = getProjects(locale);
+  const [playing, setPlaying] = useState<string | null>(null);
+
   return (
     <section className="section-y bg-near-black">
       <Container size="wide">
-        <div className="reveal flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading eyebrow={variant === "about" ? t.eyebrowAbout : t.eyebrowHome} tone="light" size="lg" accent={t.headingAccent}>
-            {t.headingBefore}
-          </SectionHeading>
-          <div className="flex max-w-[38ch] flex-col items-start gap-6">
-            <p className="text-warm-white/60">{variant === "about" ? t.introAbout : t.introHome}</p>
-            <Button href={"/contact"} variant="outline-dark">
-              {d.common.discussProject}
+        <div className="grid gap-9 lg:grid-cols-[1fr_2.1fr] lg:items-center lg:gap-14">
+          <div className="reveal flex flex-col items-start gap-6">
+            <SectionHeading
+              eyebrow={variant === "about" ? t.eyebrowAbout : t.eyebrowHome}
+              tone="light"
+              accent={t.headingAccent}
+            >
+              {t.headingBefore}
+            </SectionHeading>
+            <p className="max-w-[38ch] text-warm-white/70">{t.intro}</p>
+            <Button href={instagramHref} external size="lg">
+              {d.common.discoverProjects}
             </Button>
           </div>
+
+          <ul className="swipe-row swipe-row-narrow grid gap-4 md:grid-cols-3 lg:gap-5">
+            {projects.map((p) => (
+              <li key={p.id}>
+                <div className="relative aspect-[9/16] overflow-hidden rounded-md bg-charcoal">
+                  {playing === p.id ? (
+                    <video
+                      src={p.video}
+                      poster={p.cover}
+                      controls
+                      ref={startPlaying}
+                      playsInline
+                      aria-label={p.title}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setPlaying(p.id)}
+                      aria-label={`${d.common.playVideo}: ${p.title}`}
+                      className="group absolute inset-0 text-start"
+                    >
+                      <Image
+                        src={p.cover}
+                        alt={p.alt}
+                        fill
+                        sizes="(max-width: 767px) 66vw, (max-width: 1023px) 31vw, 22vw"
+                        className="object-cover transition-transform duration-[900ms] ease-[var(--ease-brand)] group-hover:scale-[1.03]"
+                      />
+                      <span aria-hidden="true" className="scrim-bottom absolute inset-0 opacity-90" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-orange text-white transition-transform duration-300 group-hover:scale-110"
+                      >
+                        <svg viewBox="0 0 24 24" className="ms-1 h-7 w-7 rtl:ms-0">
+                          <path d="M7 4.5v15l12.5-7.5L7 4.5Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                      <span className="absolute inset-x-0 bottom-0 p-4">
+                        <span className="display-sm block text-white">{p.title}</span>
+                        <span className="mt-1 block text-[0.84rem] leading-snug text-white/80">{p.scope}</span>
+                      </span>
+                    </button>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <ul className="mt-12 grid gap-px border border-line-dark bg-[rgba(247,245,240,0.14)] sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <li
-              key={project.id}
-              className="reveal group relative bg-near-black"
-              data-reveal-delay={i * 90}
-            >
-              <article>
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={project.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-[900ms] ease-[var(--ease-brand)] group-hover:scale-[1.04]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="scrim-bottom absolute inset-0 opacity-40 transition-opacity duration-500 group-hover:opacity-65"
-                  />
-                  <span className="absolute left-5 top-5 text-[0.7rem] font-semibold tabular-nums tracking-[0.18em] text-warm-white/60">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-
-                <div className="flex items-start justify-between gap-4 px-5 py-6">
-                  <div>
-                    <h3 className="display-sm text-warm-white">{project.title}</h3>
-                    <p className="mt-2 text-[0.82rem] text-warm-white/50">
-                      {project.scope}
-                      {project.location && ` · ${project.location}`}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="mt-1 h-px w-8 shrink-0 bg-orange transition-[width] duration-500 ease-[var(--ease-brand)] group-hover:w-12"
-                  />
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
       </Container>
     </section>
   );

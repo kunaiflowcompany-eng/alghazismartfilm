@@ -1,39 +1,39 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import "server-only";
 
 /**
- * Browser-side Supabase client.
+ * Adds one row through Supabase's REST API. Runs on the server only.
  *
- * Uses the PUBLISHABLE key only. That key is safe to ship to the browser because
- * `public.enquiries` has Row Level Security enabled with a single INSERT policy —
- * it cannot read, update or delete anything. The secret / service-role key must
- * never appear in this file or in any NEXT_PUBLIC_ variable.
+ * Uses the PUBLISHABLE key. Both tables have Row Level Security with a single
+ * INSERT policy, so this can add a row and can never read, change or delete one.
+ * The secret / service-role key must never be used here.
+ *
+ * Returns true when the row is stored, also when the same id was stored before
+ * (a retry must not create a second order).
  */
-
-export type EnquiryInsert = {
-  name: string;
-  phone: string;
-  email: string;
-  product: string;
-  message: string | null;
-  locale: "en" | "ar";
-};
-
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-
-let client: SupabaseClient | null = null;
-
-/**
- * Returns the shared client, or null when the environment is not configured.
- * Callers surface a friendly error rather than crashing the page, so a missing
- * key can never take the contact page down.
- */
-export function getSupabase(): SupabaseClient | null {
-  if (!url || !publishableKey) return null;
-  client ??= createClient(url, publishableKey, {
-    auth: { persistSession: false },
-  });
-  return client;
+export async function insertRow(
+  table: "leads" | "enquiries",
+  row: Record<string, unknown>,
+): Promise<boolean> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) {
+    console.error("Supabase environment variables are not set");
+    return false;
+  }
+  try {
+    const res = await fetch(`${url}/rest/v1/${table}`, {
+      method: "POST",
+      headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(row),
+      signal: AbortSignal.timeout(9000),
+      cache: "no-store",
+    });
+    if (res.ok) return true;
+    const { code, message } = await res.json().catch(() => ({ code: "", message: "" }));
+    if (code === "23505") return true;
+    console.error(`Saving to ${table} failed:`, res.status, code, message);
+  } catch (e) {
+    console.error(`Saving to ${table} failed:`, e instanceof Error ? e.message : e);
+  }
+  return false;
 }
-
-export const isSupabaseConfigured = Boolean(url && publishableKey);

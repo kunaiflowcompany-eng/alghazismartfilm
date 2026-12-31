@@ -45,13 +45,13 @@ export const applications: Application[] = [
       "Meeting rooms, executive offices and open-plan floors that need to be transparent by default and confidential on demand.",
     detail: [
       "An office runs on visibility. A boardroom runs on discretion. Switchable partitions let the same room do both without anyone standing up to draw a blind.",
-      "Films can be segmented, so one partition can screen a single zone, and can carry your identity when the glass is switched on.",
+      "Films can be segmented, so one partition can screen a single zone, and can carry your identity when the glass turns private.",
     ],
     points: [
       "Boardrooms and meeting pods",
       "Executive and HR offices",
       "Segmented partitions and branding",
-      "Projection surface when switched on",
+      "Projection surface in the private state",
     ],
     video: {
       src: "/media/video/corporate.mp4",
@@ -90,7 +90,7 @@ export const applications: Application[] = [
     summary:
       "Retail, hospitality, showrooms, malls and lobbies where the same glass has to sell, screen and stage by turns.",
     detail: [
-      "In a retail or hospitality setting, glazing does more than divide space. Switched off it is a shopfront; switched on it is a private consultation room or a projection surface.",
+      "In a retail or hospitality setting, glazing does more than divide space. Clear, it is a shopfront. Private, it is a consultation room or a projection surface.",
       "The same panel can present product during the day and close for a private client appointment in the evening.",
     ],
     points: [

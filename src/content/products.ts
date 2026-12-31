@@ -92,7 +92,7 @@ export const products: Product[] = [
       { label: "UV block", value: "99.5%" },
       { label: "Switch speed", value: "6 ms" },
     ],
-    badges: ["5 Years Warranty", "Custom Design", "Smart Home Integration"],
+    badges: ["3 Years Warranty", "Custom Design", "Smart Home Integration"],
     media: {
       kind: "video",
       src: "/media/video/smart-film.mp4",

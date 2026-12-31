@@ -1,18 +1,19 @@
 "use client";
 
 import { useLocale } from "@/components/i18n/LanguageProvider";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ButtonSubmit } from "@/components/ui/Button";
 import { getProductOptions } from "@/content/localized";
 import { getDictionary } from "@/i18n";
-import { getSupabase, type EnquiryInsert } from "@/lib/supabase";
+import { newId } from "@/components/lead/useLeadForm";
+import { normalisePhone, sendLead } from "@/lib/leads";
 import { cn } from "@/lib/cn";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "error" | "phone";
 
 const field =
-  "w-full rounded-xs border border-line bg-white px-4 py-3.5 text-[0.95rem] text-ink " +
+  "w-full rounded-xs border border-line bg-white px-4 py-2.5 text-[1rem] sm:py-3.5 text-ink " +
   "placeholder:text-ink-soft/70 transition-colors duration-200 " +
   "focus:border-orange focus:outline-none focus-visible:outline-none " +
   "aria-[invalid=true]:border-orange";
@@ -25,17 +26,19 @@ const labelCls = "eyebrow text-ink-soft";
  * Fields are deliberately limited to Name, Phone, Email, Product and Message.
  * Do not add location, area, timeline, company or project-type fields.
  *
- * Submissions are written to the `enquiries` table in Supabase using the
- * publishable key. That table has RLS enabled with an INSERT-only policy, so the
- * browser can add a row but can never read, edit or delete existing enquiries.
+ * Goes to /api/lead, which saves it in the `enquiries` table. The Make
+ * automation watching that table emails the team and the customer.
  */
 export function QuoteForm() {
   const locale = useLocale();
   const t = getDictionary(locale).form;
+  const phoneError = getDictionary(locale).lead.errPhone;
   const productOptions = getProductOptions(locale);
   const uid = useId();
   const params = useSearchParams();
   const [status, setStatus] = useState<Status>("idle");
+  // Kept until the send succeeds, so a retry cannot save the message twice
+  const requestId = useRef<string | null>(null);
 
   // Deep link from a product page: /contact?product=Smart%20Film
   const requested = params.get("product") ?? "";
@@ -54,25 +57,28 @@ export function QuoteForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    const text = (key: string) => String(data.get(key) ?? "").trim();
+    if (!normalisePhone(text("phone"))) {
+      setStatus("phone");
+      form.querySelector<HTMLInputElement>("[name=phone]")?.focus();
+      return;
+    }
     setStatus("submitting");
 
-    const text = (key: string) => String(data.get(key) ?? "").trim();
-    const payload: EnquiryInsert = {
-      name: text("name"),
-      phone: text("phone"),
-      email: text("email"),
-      product: text("product"),
-      message: text("message") || null,
-      locale,
-    };
-
     try {
-      const supabase = getSupabase();
-      if (!supabase) throw new Error("Supabase environment variables are not set");
-
-      const { error } = await supabase.from("enquiries").insert(payload);
-      if (error) throw error;
-
+      requestId.current ??= newId();
+      await sendLead({
+        kind: "contact",
+        requestId: requestId.current,
+        locale,
+        page: "/contact",
+        name: text("name"),
+        phone: text("phone"),
+        email: text("email"),
+        product: text("product"),
+        message: text("message"),
+      });
+      requestId.current = null;
       setStatus("success");
       form.reset();
       setProduct("");
@@ -83,9 +89,9 @@ export function QuoteForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate={false} className="flex flex-col gap-6">
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="flex flex-col gap-2.5">
+    <form onSubmit={handleSubmit} noValidate={false} className="flex flex-col gap-4 sm:gap-6">
+      <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+        <div className="flex flex-col gap-2">
           <label htmlFor={`${uid}-name`} className={labelCls}>
             {t.name} <span className="text-orange">*</span>
           </label>
@@ -100,7 +106,7 @@ export function QuoteForm() {
           />
         </div>
 
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           <label htmlFor={`${uid}-phone`} className={labelCls}>
             {t.phone} <span className="text-orange">*</span>
           </label>
@@ -116,7 +122,7 @@ export function QuoteForm() {
           />
         </div>
 
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           <label htmlFor={`${uid}-email`} className={labelCls}>
             {t.email} <span className="text-orange">*</span>
           </label>
@@ -131,7 +137,7 @@ export function QuoteForm() {
           />
         </div>
 
-        <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col gap-2">
           <label htmlFor={`${uid}-product`} className={labelCls}>
             {t.product} <span className="text-orange">*</span>
           </label>
@@ -142,7 +148,7 @@ export function QuoteForm() {
               required
               value={product}
               onChange={(e) => setProduct(e.target.value)}
-              className={cn(field, "appearance-none pr-11", product === "" && "text-ink-soft/70")}
+              className={cn(field, "appearance-none pe-11", product === "" && "text-ink-soft/70")}
             >
               <option value="" disabled>{t.choose}</option>
               {productOptions.map((name) => (
@@ -154,7 +160,7 @@ export function QuoteForm() {
             <svg
               viewBox="0 0 16 16"
               aria-hidden="true"
-              className="pointer-events-none absolute right-4 top-1/2 h-3 w-3 -translate-y-1/2 text-ink-soft"
+              className="pointer-events-none absolute end-4 top-1/2 h-3 w-3 -translate-y-1/2 text-ink-soft"
             >
               <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" />
             </svg>
@@ -162,12 +168,12 @@ export function QuoteForm() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-2">
         <label htmlFor={`${uid}-message`} className={labelCls}>{t.message}</label>
         <textarea
           id={`${uid}-message`}
           name="message"
-          rows={5}
+          rows={4}
           placeholder={t.messagePlaceholder}
           className={cn(field, "resize-y")}
         />
@@ -182,10 +188,10 @@ export function QuoteForm() {
           aria-live="polite"
           className={cn(
             "text-[0.82rem]",
-            status === "error" ? "font-medium text-orange" : "text-ink-muted",
+            status === "error" || status === "phone" ? "font-medium text-ink-strong" : "text-ink-muted",
           )}
         >
-          {status === "success" ? t.success : status === "error" ? t.error : t.idle}
+          {status === "success" ? t.success : status === "error" ? t.error : status === "phone" ? phoneError : t.idle}
         </p>
       </div>
     </form>

@@ -3,9 +3,11 @@
 import { useLocale } from "@/components/i18n/LanguageProvider";
 import Image from "next/image";
 import Link from "next/link";
-import { contact, site, whatsappHref } from "@/content/site";
-import { getProducts } from "@/content/localized";
+import { usePageWhatsApp } from "@/components/lead/useWhatsApp";
+import { contact, site } from "@/content/site";
+import { services } from "@/content/services";
 import { Container } from "@/components/ui/Container";
+import { PayLogos } from "@/components/ui/PayLogos";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { socialIcons } from "@/components/ui/SocialIcons";
 import { getDictionary } from "@/i18n";
@@ -22,24 +24,27 @@ function Icon({ d, circle }: { d: string; circle?: boolean }) {
 export function Footer() {
   const locale = useLocale();
   const t = getDictionary(locale);
+  const whatsapp = usePageWhatsApp();
   const year = new Date().getFullYear();
   const social = contact.social.filter((s) => s.href);
-  const products = getProducts(locale);
 
   const nav = [
     { label: t.nav.home, href: "/" },
-    { label: t.nav.about, href: "/about" },
-    { label: t.nav.products, href: "/products" },
+    { label: t.nav.services, href: "/services" },
+    { label: t.nav.smartFilm, href: "/smart-film" },
+    { label: t.nav.carTint, href: "/car-tint" },
+    { label: t.nav.homeAutomation, href: "/home-automation" },
     { label: t.nav.applications, href: "/applications" },
+    { label: t.nav.about, href: "/about" },
     { label: t.nav.contact, href: "/contact" },
   ];
 
   return (
-    <footer className="bg-near-black text-warm-white">
+    <footer className="bg-near-black pb-[var(--bar)] text-warm-white">
       <Container size="wide">
-        <div className="grid gap-12 border-b border-line-dark py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-10 lg:py-20">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-line-dark py-12 lg:py-16 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:gap-10 lg:py-20">
           {/* Brand */}
-          <div className="flex flex-col items-start gap-6">
+          <div className="col-span-2 flex flex-col items-start gap-6 lg:col-span-1">
             <Image
               src="/media/brand/logo-full-ondark.png"
               alt={site.name}
@@ -50,6 +55,7 @@ export function Footer() {
             <p className="max-w-[34ch] text-[0.92rem] leading-relaxed text-warm-white/60">
               {t.footer.description}
             </p>
+            <PayLogos tone="dark" />
             {social.length > 0 && (
               <ul className="flex gap-2.5">
                 {social.map((s) => {
@@ -97,13 +103,13 @@ export function Footer() {
           <nav aria-label={t.footer.products}>
             <h2 className="display-sm mb-6 text-warm-white">{t.footer.products}</h2>
             <ul className="flex flex-col gap-3">
-              {products.map((p) => (
-                <li key={p.slug}>
+              {services.map((s) => (
+                <li key={s.slug}>
                   <Link
-                    href={`/products#${p.slug}`}
+                    href={s.href}
                     className="text-[0.92rem] text-warm-white/60 transition-colors duration-300 hover:text-orange"
                   >
-                    {p.shortName}
+                    {t.services.cards[s.slug].name}
                   </Link>
                 </li>
               ))}
@@ -111,7 +117,7 @@ export function Footer() {
           </nav>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className="display-sm mb-6 text-warm-white">{t.footer.contact}</h2>
             <ul className="flex flex-col gap-4 text-[0.92rem] text-warm-white/60">
               <li className="flex gap-3">
@@ -139,7 +145,7 @@ export function Footer() {
               <li className="flex gap-3">
                 <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-orange" />
                 <a
-                  href={whatsappHref}
+                  href={whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-orange"
@@ -155,7 +161,7 @@ export function Footer() {
           <p>
             © {year} {site.legalName}. {t.footer.rights}
           </p>
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-6">
+          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:gap-6">
             <p>{t.footer.tagline}</p>
             <Link
               href="/privacy-policy"

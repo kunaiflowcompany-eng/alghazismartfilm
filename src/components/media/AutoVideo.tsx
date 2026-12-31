@@ -68,7 +68,7 @@ export function AutoVideo({ src, srcSm, poster, alt, className, eager = false, c
         src={poster}
         alt={alt}
         className={cn(
-          "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-[var(--ease-brand)]",
+          "absolute inset-0 h-full w-full scale-[1.02] object-cover transition-opacity duration-700 ease-[var(--ease-brand)]",
           ready ? "opacity-0" : "opacity-100",
         )}
         loading={eager ? "eager" : "lazy"}
@@ -80,7 +80,7 @@ export function AutoVideo({ src, srcSm, poster, alt, className, eager = false, c
         <video
           ref={videoRef}
           className={cn(
-            "absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-[var(--ease-brand)]",
+            "absolute inset-0 h-full w-full scale-[1.02] object-cover transition-opacity duration-700 ease-[var(--ease-brand)]",
             ready ? "opacity-100" : "opacity-0",
           )}
           src={source}

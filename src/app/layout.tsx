@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter, Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { MobileBar } from "@/components/layout/MobileBar";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { LeadProvider } from "@/components/lead/LeadProvider";
 import { Reveal } from "@/components/util/Reveal";
 import { LanguageProvider, localeBootstrapScript } from "@/components/i18n/LanguageProvider";
 import { site } from "@/content/site";
@@ -15,6 +18,16 @@ const barlowCondensed = Barlow_Condensed({
   weight: ["600", "700", "800"],
   variable: "--font-barlow-condensed",
   display: "swap",
+});
+
+/* Headings of the Car Tint page. Not preloaded: only that page needs it. */
+const barlowItalic = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["800"],
+  style: "italic",
+  variable: "--font-barlow-italic",
+  display: "swap",
+  preload: false,
 });
 
 const inter = Inter({
@@ -58,10 +71,11 @@ export const viewport: Viewport = {
   themeColor: "#111315",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const fonts = `${barlowCondensed.variable} ${inter.variable} ${cairo.variable} ${plexArabic.variable}`;
+  const fonts = `${barlowCondensed.variable} ${barlowItalic.variable} ${inter.variable} ${cairo.variable} ${plexArabic.variable}`;
 
   return (
     // Server always renders English — that is the indexed language. A returning
@@ -87,9 +101,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="antialiased">
         <LanguageProvider>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
+          <LeadProvider>
+            <Header />
+            <main id="main">{children}</main>
+            <Footer />
+            <MobileBar />
+            <WhatsAppFloat />
+          </LeadProvider>
         </LanguageProvider>
         <Reveal />
       </body>

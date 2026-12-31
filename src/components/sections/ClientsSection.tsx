@@ -44,7 +44,7 @@ function LogoRow({
   label: string;
 }) {
   return (
-    <div className="marquee relative overflow-hidden py-5 lg:py-6">
+    <div dir="ltr" className="marquee relative overflow-hidden py-5 lg:py-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-warm-white to-transparent lg:w-24"

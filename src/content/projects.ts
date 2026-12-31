@@ -1,48 +1,44 @@
 /* ============================================================================
-   PROJECTS
+   PROJECT REELS
    ----------------------------------------------------------------------------
-   ⚠ EDITABLE PLACEHOLDERS
-   No client names, project names or locations were supplied with these three
-   photographs. Titles below are neutral descriptions of what is visible in each
-   image. Replace `title`, `location` and `scope` with the real details when
-   they are confirmed — set `location` to "" to hide that line.
-
-   The same data drives the Projects section on both Home and About Us.
+   Our own videos, shown in the Projects section on Home and About Us.
+   To change one: put the MP4 and a 9:16 WebP cover in public/media/reels under
+   NEW file names (the old ones stay cached) and edit the entry here. The Arabic
+   text is in ar.ts under the same id.
    ========================================================================== */
 
 export type Project = {
   id: string;
   title: string;
-  /** Leave empty to hide the location line */
-  location: string;
   scope: string;
-  image: string;
+  video: string;
+  cover: string;
   alt: string;
 };
 
 export const projects: Project[] = [
   {
-    id: "project-1",
-    title: "Boardroom Privacy Partition",
-    location: "",
-    scope: "Smart Film",
-    image: "/media/img/project-1.webp",
-    alt: "Boardroom enclosed by a full-height switchable partition in its private state, with a sliding door",
+    id: "sharjah-office",
+    title: "New office in Sharjah",
+    scope: "Smart Film on every glass wall",
+    video: "/media/reels/sharjah-office.mp4",
+    cover: "/media/reels/sharjah-office.webp",
+    alt: "Sharjah office with Smart Film partitions in the clear state and an Al Ghazi team member at reception",
   },
   {
-    id: "project-2",
-    title: "Decorative Glass Enclosure",
-    location: "",
-    scope: "Frosted Sticker Film",
-    image: "/media/img/project-2.webp",
-    alt: "Glazed office enclosure with a geometric frosted graphic applied across the partition",
+    id: "team",
+    title: "A day with our team",
+    scope: "Measuring, cutting and fitting",
+    video: "/media/reels/team.mp4",
+    cover: "/media/reels/team.webp",
+    alt: "Two Al Ghazi installers applying film to a window",
   },
   {
-    id: "project-3",
-    title: "Waterfront Living Room Glazing",
-    location: "",
-    scope: "Smart Film",
-    image: "/media/img/project-3.webp",
-    alt: "Living room glazing switched to the private state beside an open sea-facing terrace",
+    id: "car-tint",
+    title: "Car window tinting",
+    scope: "Computer cut, fitted by hand",
+    video: "/media/reels/car-tint-en.mp4",
+    cover: "/media/reels/car-tint.webp",
+    alt: "Al Ghazi installer placing tint film on a car window",
   },
 ];

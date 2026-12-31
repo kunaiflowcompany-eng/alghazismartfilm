@@ -8,12 +8,16 @@ import { Eyebrow } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { socialIcons } from "@/components/ui/SocialIcons";
-import { contact, mapsEmbed, mapsLink, whatsappHref } from "@/content/site";
+import { VisitButton } from "@/components/lead/QuoteButton";
+import { usePageWhatsApp } from "@/components/lead/useWhatsApp";
+import { contact, mapsEmbed, mapsLink } from "@/content/site";
 import { getDictionary } from "@/i18n";
+import { cn } from "@/lib/cn";
 
-function Detail({ label, children }: { label: string; children: React.ReactNode }) {
+/** `wide`: only on computers, because phones have the same thing as a button above */
+function Detail({ label, wide, children }: { label: string; wide?: boolean; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-2 border-t border-line py-6">
+    <div className={cn("flex-col gap-2 border-t border-line py-4 lg:py-6", wide ? "hidden lg:flex" : "flex")}>
       <h3 className="eyebrow text-ink-soft">{label}</h3>
       <div className="text-[0.98rem] leading-relaxed text-ink">{children}</div>
     </div>
@@ -22,6 +26,7 @@ function Detail({ label, children }: { label: string; children: React.ReactNode 
 
 export function ContactContent() {
   const locale = useLocale();
+  const whatsapp = usePageWhatsApp();
   const d = getDictionary(locale);
   const t = d.contact;
   const social = contact.social.filter((s) => s.href);
@@ -41,7 +46,7 @@ export function ContactContent() {
                 </h2>
               </div>
 
-              <div className="mt-9 rounded-sm border border-line bg-white p-6 sm:p-9">
+              <div className="mt-6 rounded-sm border border-line bg-white p-4 sm:p-9 lg:mt-9">
                 <Suspense fallback={<div className="h-[32rem]" aria-hidden="true" />}>
                   <QuoteForm />
                 </Suspense>
@@ -56,13 +61,14 @@ export function ContactContent() {
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                <Button href={whatsappHref} external variant="whatsapp" size="lg">
+                <Button href={whatsapp} external variant="whatsapp" size="lg">
                   {d.common.chatWhatsApp}
                 </Button>
                 <Button href={contact.phone.href} variant="outline" size="lg" withArrow={false}>
                   {t.call} <span dir="ltr">{contact.phone.display}</span>
                 </Button>
               </div>
+              <VisitButton size="lg" className="mt-3" />
 
               <div className="mt-10 flex flex-col">
                 <Detail label={t.office}>
@@ -75,7 +81,7 @@ export function ContactContent() {
                   </address>
                 </Detail>
 
-                <Detail label={t.phone}>
+                <Detail label={t.phone} wide>
                   <a
                     href={contact.phone.href}
                     dir="ltr"
@@ -85,9 +91,9 @@ export function ContactContent() {
                   </a>
                 </Detail>
 
-                <Detail label={t.whatsapp}>
+                <Detail label={t.whatsapp} wide>
                   <a
-                    href={whatsappHref}
+                    href={whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2.5 transition-colors hover:text-orange"

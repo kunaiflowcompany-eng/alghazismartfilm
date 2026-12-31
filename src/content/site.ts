@@ -15,7 +15,7 @@ export const site = {
   legalName: "Al Ghazi Smart Film",
   tagline: "Smart Privacy Technology for Modern Spaces",
   description:
-    "Al Ghazi Smart Film supplies and installs switchable smart glass, PDLC smart film, frosted sticker film and interior surface protection film for residential, commercial and corporate spaces across the UAE.",
+    "Al Ghazi Smart Film supplies and installs smart glass, smart film, frosted stickers, surface protection film, nano ceramic car tint and home automation across the UAE.",
   url: "https://alghazismartfilm.com",
 };
 
@@ -36,7 +36,6 @@ export const contact = {
   whatsapp: {
     display: "+971 54 247 5540",
     number: "971542475540",
-    message: "Hello Al Ghazi Smart Film, I would like to request a quotation.",
   },
   /**
    * NEEDS_CONFIRMATION — the brand poster shows the website (alghazismartfilm.com)
@@ -67,14 +66,12 @@ export const contact = {
   ],
 };
 
+export const instagramHref = "https://www.instagram.com/alghazismartfilm";
+
 /** Google Maps place for the office — link supplied by the client */
 export const mapsLink = "https://maps.app.goo.gl/Nd4tXT4aBYjoUiuh9";
 export const mapsEmbed =
   "https://www.google.com/maps?q=25.1797295,55.3521215&hl=en&z=16&output=embed";
-
-export const whatsappHref = `https://wa.me/${contact.whatsapp.number}?text=${encodeURIComponent(
-  contact.whatsapp.message,
-)}`;
 
 /* ----------------------------------------------------------------------------
    OWNER / LEADERSHIP — ⚠ EDITABLE PLACEHOLDER
@@ -91,11 +88,3 @@ export const owner = {
   quote: "",
   bio: "Ankit Kumar is the Founder and Managing Director of AL GHAZI SMART FILM, with over 5 years of experience in the smart glass industry. His work focuses on delivering modern privacy and smart glass solutions with a strong emphasis on quality and precision. He has worked across multiple international markets and brings extensive practical experience to the company.",
 };
-
-export const nav = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Products", href: "/products" },
-  { label: "Applications", href: "/applications" },
-  { label: "Contact Us", href: "/contact" },
-] as const;

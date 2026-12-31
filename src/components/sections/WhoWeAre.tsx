@@ -81,7 +81,7 @@ export function WhoWeAre() {
         </div>
 
         {/* Capability rail */}
-        <ul className="mt-16 grid gap-px border-t border-line bg-line sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 xl:grid-cols-5">
+        <ul className="swipe-row swipe-cells mt-10 grid gap-px sm:mt-16 border-t border-line bg-line sm:grid-cols-2 lg:mt-24 lg:grid-cols-3 xl:grid-cols-5">
           {t.capabilities.map((c, i) => (
             <li
               key={c.title}
