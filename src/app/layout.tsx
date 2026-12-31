@@ -1,12 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter, Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { MobileBar } from "@/components/layout/MobileBar";
-import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
-import { LeadProvider } from "@/components/lead/LeadProvider";
-import { Reveal } from "@/components/util/Reveal";
-import { LanguageProvider, localeBootstrapScript } from "@/components/i18n/LanguageProvider";
+import { localeBootstrapScript } from "@/i18n/bootstrap";
 import { site } from "@/content/site";
 import { SITE_URL } from "@/lib/seo";
 import { defaultLocale, dirOf } from "@/i18n/config";
@@ -65,6 +59,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   robots: { index: true, follow: true },
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -99,18 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Restores a stored Arabic choice before paint so there is no LTR flash */}
         <script dangerouslySetInnerHTML={{ __html: localeBootstrapScript }} />
       </head>
-      <body className="antialiased">
-        <LanguageProvider>
-          <LeadProvider>
-            <Header />
-            <main id="main">{children}</main>
-            <Footer />
-            <MobileBar />
-            <WhatsAppFloat />
-          </LeadProvider>
-        </LanguageProvider>
-        <Reveal />
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

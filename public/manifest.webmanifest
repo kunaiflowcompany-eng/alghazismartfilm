@@ -1,0 +1,15 @@
+{
+  "name": "Al Ghazi Smart Film",
+  "short_name": "Al Ghazi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "icons": [
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

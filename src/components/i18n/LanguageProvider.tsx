@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useSyncExternalStore } from "react";
+import { STORAGE_KEY } from "@/i18n/bootstrap";
 import { defaultLocale, dirOf, isLocale, type Locale } from "@/i18n/config";
 
 /**
@@ -14,8 +15,6 @@ import { defaultLocale, dirOf, isLocale, type Locale } from "@/i18n/config";
  * Implemented as an external store via `useSyncExternalStore` — that is the
  * React-sanctioned way to read browser state without a setState-in-effect.
  */
-
-const STORAGE_KEY = "ag-locale";
 
 const listeners = new Set<() => void>();
 let cached: Locale | null = null;
@@ -69,7 +68,7 @@ export function useLanguage(): { locale: Locale; setLocale: (next: Locale) => vo
 
 /**
  * Keeps <html lang/dir> in step with the active language. The bootstrap script
- * below already handles the pre-paint case; this covers hydration and switches.
+ * (i18n/bootstrap) already handles the pre-paint case; this covers hydration and switches.
  */
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const locale = useLocale();
@@ -80,9 +79,3 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return <>{children}</>;
 }
-
-/**
- * Runs before first paint so a returning Arabic visitor never sees a
- * left-to-right flash while React hydrates.
- */
-export const localeBootstrapScript = `(function(){try{var l=localStorage.getItem('${STORAGE_KEY}');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}})();`;

@@ -13,12 +13,18 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { buildMetadata, organisationSchema } from "@/lib/seo";
 import { contact } from "@/content/site";
 
-export const metadata = buildMetadata({
-  title: "Al Ghazi Smart Film — Smart Glass & Smart Film in Dubai, UAE",
-  description:
-    "Smart glass and smart film that turn private at the touch of a switch, nano ceramic car tint at your home, and home automation. Supplied and installed across the UAE by Al Ghazi.",
-  path: "/",
-});
+const title = "Al Ghazi Smart Film — Smart Glass & Smart Film in Dubai, UAE";
+
+export const metadata = {
+  ...buildMetadata({
+    title,
+    description:
+      "Smart glass and smart film that turn private at the touch of a switch, nano ceramic car tint at your home, and home automation. Supplied and installed across the UAE by Al Ghazi.",
+    path: "/",
+  }),
+  // The company name is already in it, so the "| Al Ghazi Smart Film" ending is left out
+  title: { absolute: title },
+};
 
 export default function HomePage() {
   return (
